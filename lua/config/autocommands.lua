@@ -1,3 +1,4 @@
+local u = require('utils')
 local aug = vim.api.nvim_create_augroup('my.config', { clear = true })
 
 vim.api.nvim_create_autocmd('VimResized', {
@@ -73,6 +74,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 })
 
 vim.api.nvim_create_autocmd('User', {
+    group = aug,
     pattern = 'VeryLazy',
     callback = function()
         if vim.fn.argc() > 0 or vim.env.NVIM_SKIP_SESSION then
@@ -86,7 +88,7 @@ vim.api.nvim_create_autocmd('User', {
     desc = 'Restore last current dir (or last) session',
 })
 
-vim.api.nvim_create_user_command('ToggleFormatOnSave', function()
+u.command('ToggleFormatOnSave', function()
     vim.g.disable_autoformat = not vim.g.disable_autoformat
     vim.notify('format on save: ' .. (vim.g.disable_autoformat and 'disabled' or 'enabled'), vim.log.levels.INFO)
 end, {
@@ -95,6 +97,7 @@ end, {
 
 -- taken from https://github.com/BurntSushi/dotfiles/blob/master/.config/nvim/lua/autos.lua
 vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'BufWinEnter', 'CursorHold', 'CursorHoldI' }, {
+    group = aug,
     callback = function()
         if vim.fn.mode() ~= 'c' then
             vim.cmd.checktime()
@@ -104,6 +107,7 @@ vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'BufWinEnter', 'CursorH
 })
 
 vim.api.nvim_create_autocmd('FileChangedShellPost', {
+    group = aug,
     callback = function()
         vim.cmd.echohl('WarningMsg')
         vim.cmd.echo([["File changed on disk. Buffer reloaded."]])
