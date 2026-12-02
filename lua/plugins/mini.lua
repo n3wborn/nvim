@@ -1,7 +1,5 @@
+---@type LazyPluginSpec
 return {
-    ---@type LazyPluginSpec
-    {
-        'nvim-mini/mini.icons',
-        opts = {},
-    },
+    'nvim-mini/mini.icons',
+    opts = {},
 }
