@@ -10,6 +10,7 @@ return {
             { path = 'lazy.nvim', words = { 'Lazy' } },
             { path = 'nvim-lspconfig', words = { 'lspconfig' } },
             { path = 'celeste_comment.nvim', words = { 'Celeste' } },
+            { path = 'atlas.nvim', words = { 'Atlas' } },
         },
     },
 }
