@@ -9,8 +9,8 @@ M.branch = true -- include the git branch name in the session key
 
 local active = false
 
-local excluded_filetypes = { 'Outline', 'gitgraph' }
-local ignored_filetypes = { 'gitcommit', 'gitrebase', 'jj' }
+local excluded_filetypes = { 'Outline', 'gitgraph', 'atlas-ui.dashboard' }
+local ignored_filetypes = { 'gitcommit', 'gitrebase', 'jj', 'atlas-ui.dashboard' }
 
 local function git_branch()
     if uv.fs_stat('.git') then
