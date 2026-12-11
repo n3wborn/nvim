@@ -2,6 +2,9 @@
 return {
     'emrearmagan/atlas.nvim',
     event = { 'BufReadPost', 'BufNewFile', 'BufWritePre' },
+    keys = {
+        { '<leader>GG', '<cmd>:Atlas<cr>', desc = 'Open Atlas' },
+    },
     dependencies = {
         'dlyongemallo/diffview-plus.nvim',
     },
