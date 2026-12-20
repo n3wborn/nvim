@@ -8,6 +8,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
             -- emmylua_ls',
             'lua_ls',
             'kmp_lsp',
+            'kotlin_lsp',
             'marksman',
             'mpls',
             'oxlint',

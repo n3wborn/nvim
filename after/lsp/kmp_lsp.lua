@@ -3,7 +3,7 @@
 ---@type vim.lsp.Config
 return {
     cmd = { 'kmp-lsp' },
-    filetypes = { 'kotlin', 'java', 'swift' },
+    filetypes = { 'java', 'swift' },
     root_markers = {
         'settings.gradle',
         'settings.gradle.kts',

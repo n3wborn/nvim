@@ -1,0 +1,14 @@
+// Workaround for https://youtrack.jetbrains.com/issue/LSP-2546 (GitHub Kotlin/kotlin-lsp#253):
+// with buildConfig/viewBinding/dataBinding, the androidTest component makes the importer drop the
+// whole module's source sets. Only injected into kotlin-lsp's Gradle import, never into ./gradlew.
+// kotlin-lsp deletes the init scripts it is given: kotlin_lsp.lua hands it a temporary copy.
+allprojects {
+    ['com.android.application', 'com.android.library'].each { id ->
+        plugins.withId(id) {
+            def components = extensions.getByName('androidComponents')
+            components.beforeVariants(components.selector().all()) { variant ->
+                variant.enableAndroidTest = false
+            }
+        }
+    }
+}
