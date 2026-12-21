@@ -78,8 +78,10 @@ return {
             clean_up_buffers = true,
             view = { foldlevel = 99 },
             hooks = {
-                diff_buf_win_enter = function(_, winid)
+                diff_buf_win_enter = function(bufnr, winid)
                     vim.wo[winid].foldlevel = 99
+                    vim.wo[winid].winbar = require('config.winbar').render_diff(bufnr)
+
                     vim.api.nvim_win_call(winid, function()
                         vim.cmd('normal! zR')
                     end)

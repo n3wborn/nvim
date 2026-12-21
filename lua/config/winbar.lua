@@ -58,6 +58,29 @@ function M.render()
     })
 end
 
+--- Window bar for Diffview buffers.
+---@return string
+function M.render_diff()
+    local path = vim.api.nvim_buf_get_name(0)
+    path = path:match(':%d+:/(.+)$') or path
+
+    local filename = vim.fs.basename(path)
+    filename = filename:gsub('%%', '%%%%')
+
+    return string.format(' %%#WinBarDir#[Diff] %%#Winbar#%s', filename)
+end
+
+--- Window bar for Diffview buffers.
+---@param bufnr integer
+---@return string
+function M.render_diff(bufnr)
+    local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(bufnr), ':t')
+
+    filename = filename:gsub('%%', '%%%%')
+
+    return string.format(' %%#WinBarDir#[Diff] %%#Winbar#%s', filename)
+end
+
 vim.api.nvim_create_autocmd('BufWinEnter', {
     group = vim.api.nvim_create_augroup('my.winbar', { clear = true }),
     desc = 'Attach winbar',
