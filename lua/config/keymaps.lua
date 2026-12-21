@@ -14,7 +14,7 @@ u.map('n', '<C-Down>', '<C-w>j')
 u.map('n', '<C-Up>', '<C-w>k')
 
 -- save in insert mode
-vim.keymap.set('n', '<C-s>', '<cmd>:w<cr><esc>')
+u.map('n', '<C-s>', '<cmd>:w<cr><esc>')
 
 --- Phpcbf - Php-cs-fixer
 u.map('n', '<leader>FB', '<cmd>!phpcbf %<cr>') -- *B*eautify
@@ -23,7 +23,7 @@ u.map('n', '<leader>FP', '<cmd>!php-cs-fixer --rules=@PSR12 --using-cache=no fix
 -- u.map('n', '<leader>FF', '<cmd>!php-cs-fixer --rules=@PSR12,@Symfony --using-cache=no fix %<cr>')
 u.map('n', '<leader>FF', '<cmd>!docker compose exec php php-cs-fixer fix %<cr>')
 
---- Git
+--- Git Diffget
 u.map('n', '<leader>gh', ':diffget //3<cr>')
 u.map('n', '<leader>gu', ':diffget //2<cr>')
 
@@ -86,7 +86,7 @@ u.map('n', '[Q', u.center(':cfirst'), { desc = 'First quickfix (centered)' })
 u.map('n', '<space><space>', '<cmd>e #<cr>', { desc = 'Switch to previous buffer' })
 
 -- search within visual selection
-vim.keymap.set('x', '/', '<Esc>/\\%V')
+u.map('x', '/', '<Esc>/\\%V')
 
 u.map('n', '<leader>B', function()
     u.yank_file_path()
