@@ -58,29 +58,29 @@ u.map({ 'n', 'v' }, 'p', 'p`[=`]', { desc = 'Paste and indent' })
 u.map({ 'n', 'v' }, 'P', 'P`[=`]', { desc = 'Paste before and indent' })
 
 -- always center search results
-vim.keymap.set('n', 'n', 'nzz', { silent = true })
-vim.keymap.set('n', 'N', 'Nzz', { silent = true })
-vim.keymap.set('n', '*', '*zz', { silent = true })
-vim.keymap.set('n', '#', '#zz', { silent = true })
-vim.keymap.set('n', 'g*', 'g*zz', { silent = true })
+u.map('n', 'n', 'nzz', { silent = true })
+u.map('n', 'N', 'Nzz', { silent = true })
+u.map('n', '*', '*zz', { silent = true })
+u.map('n', '#', '#zz', { silent = true })
+u.map('n', 'g*', 'g*zz', { silent = true })
 
 -- always center previous/next jumps
-vim.keymap.set('n', '<C-o>', '<C-o>zz', { desc = 'Jump back (centered)' })
-vim.keymap.set('n', '<C-i>', '<C-i>zz', { desc = 'Jump forward (centered)' })
+u.map('n', '<C-o>', '<C-o>zz', { desc = 'Jump back (centered)' })
+u.map('n', '<C-i>', '<C-i>zz', { desc = 'Jump forward (centered)' })
 
 -- always center Ctrl Up/Down
-vim.keymap.set('n', '<C-u>', u.center('<C-u>'), { desc = 'Scroll up (centered)' })
-vim.keymap.set('n', '<C-d>', u.center('<C-d>'), { desc = 'Scroll down (centered)' })
+u.map('n', '<C-u>', u.center('<C-u>'), { desc = 'Scroll up (centered)' })
+u.map('n', '<C-d>', u.center('<C-d>'), { desc = 'Scroll down (centered)' })
 
 -- always center Ctrl forward/backward
-vim.keymap.set('n', '<C-f>', u.center('<C-f>'), { desc = 'Page forward (centered)' })
-vim.keymap.set('n', '<C-b>', u.center('<C-b>'), { desc = 'Page backward (centered)' })
+u.map('n', '<C-f>', u.center('<C-f>'), { desc = 'Page forward (centered)' })
+u.map('n', '<C-b>', u.center('<C-b>'), { desc = 'Page backward (centered)' })
 
 -- always center quickfix navigation (overrides the default ]q/[q/]Q/[Q)
-vim.keymap.set('n', ']q', u.center(':cnext'), { desc = 'Next quickfix (centered)' })
-vim.keymap.set('n', '[q', u.center(':cprevious'), { desc = 'Prev quickfix (centered)' })
-vim.keymap.set('n', ']Q', u.center(':clast'), { desc = 'Last quickfix (centered)' })
-vim.keymap.set('n', '[Q', u.center(':cfirst'), { desc = 'First quickfix (centered)' })
+u.map('n', ']q', u.center(':cnext'), { desc = 'Next quickfix (centered)' })
+u.map('n', '[q', u.center(':cprevious'), { desc = 'Prev quickfix (centered)' })
+u.map('n', ']Q', u.center(':clast'), { desc = 'Last quickfix (centered)' })
+u.map('n', '[Q', u.center(':cfirst'), { desc = 'First quickfix (centered)' })
 
 --- Switch to previous buffer
 u.map('n', '<space><space>', '<cmd>e #<cr>', { desc = 'Switch to previous buffer' })
