@@ -13,13 +13,6 @@ u.map('n', '<C-Right>', '<C-w>l')
 u.map('n', '<C-Down>', '<C-w>j')
 u.map('n', '<C-Up>', '<C-w>k')
 
---- Resize windows
-u.map('n', '<leader>+', '<cmd>vertical resize +10<cr>')
-u.map('n', '<leader>-', '<cmd>vertical resize -10<cr>')
-
-u.map('n', '<space>+', '<cmd>resize +5<cr>')
-u.map('n', '<space>-', '<cmd>resize -5<cr>')
-
 -- save in insert mode
 vim.keymap.set('n', '<C-s>', '<cmd>:w<cr><esc>')
 
