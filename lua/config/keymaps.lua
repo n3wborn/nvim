@@ -119,10 +119,10 @@ end, {
 })
 
 -- autosave
-vim.keymap.set('n', '<leader>as', ':ToggleAutoWrite<CR>', { desc = 'ToggleAutowrite' })
+u.map('n', '<leader>as', ':ToggleAutoWrite<CR>', { desc = 'ToggleAutowrite' })
 
 -- Format on save
-vim.keymap.set('n', '<leader>aF', ':ToggleFormatOnSave<CR>', { desc = 'Toggle format on save' })
+u.map('n', '<leader>aF', ':ToggleFormatOnSave<CR>', { desc = 'Toggle format on save' })
 
 -- undotree
 u.map('n', '<leader>U', u.undotree)
