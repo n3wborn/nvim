@@ -34,6 +34,12 @@ u.map('n', '<leader>FF', '<cmd>!docker compose exec php php-cs-fixer fix %<cr>')
 u.map('n', '<leader>gh', ':diffget //3<cr>')
 u.map('n', '<leader>gu', ':diffget //2<cr>')
 
+--- Center difftool next/prev diff jumps
+-- stylua: ignore start
+u.map('n', ']c', function() u.diff_jump(']c') end)
+u.map('n', '[c', function() u.diff_jump('[c') end)
+-- stylua: ignore stop
+
 -- Lazy UI
 u.map('n', '<leader>L', '<cmd>Lazy<cr>')
 
