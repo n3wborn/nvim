@@ -1,7 +1,6 @@
 vim.opt_local.wrap = true
 vim.opt_local.breakindent = true
 vim.opt_local.linebreak = true
-vim.opt_local.conceallevel = 0
 
 -- insert an image link, path relative to the buffer and url-encoded for snacks.image
 local function encode(path)
