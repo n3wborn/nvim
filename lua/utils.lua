@@ -157,6 +157,14 @@ M.center = function(cmd)
     end
 end
 
+M.diff_jump = function(key)
+    vim.api.nvim_cmd({ cmd = 'normal', bang = true, args = { key } }, {})
+
+    if vim.wo.diff then
+        vim.cmd.normal({ args = { 'zz' }, bang = true })
+    end
+end
+
 --- Move the cursor to the first hunk (vs `rev`, HEAD by default) of the current buffer.
 --- git runs from the file's directory so files inside submodules work too.
 ---@param rev? string
