@@ -13,15 +13,8 @@ u.map('n', '<C-Right>', '<C-w>l')
 u.map('n', '<C-Down>', '<C-w>j')
 u.map('n', '<C-Up>', '<C-w>k')
 
---- Resize windows
-u.map('n', '<leader>+', '<cmd>vertical resize +10<cr>')
-u.map('n', '<leader>-', '<cmd>vertical resize -10<cr>')
-
-u.map('n', '<space>+', '<cmd>resize +5<cr>')
-u.map('n', '<space>-', '<cmd>resize -5<cr>')
-
 -- save in insert mode
-vim.keymap.set('n', '<C-s>', '<cmd>:w<cr><esc>')
+u.map('n', '<C-s>', '<cmd>:w<cr><esc>')
 
 --- Phpcbf - Php-cs-fixer
 u.map('n', '<leader>FB', '<cmd>!phpcbf %<cr>') -- *B*eautify
@@ -30,7 +23,7 @@ u.map('n', '<leader>FP', '<cmd>!php-cs-fixer --rules=@PSR12 --using-cache=no fix
 -- u.map('n', '<leader>FF', '<cmd>!php-cs-fixer --rules=@PSR12,@Symfony --using-cache=no fix %<cr>')
 u.map('n', '<leader>FF', '<cmd>!docker compose exec php php-cs-fixer fix %<cr>')
 
---- Git
+--- Git Diffget
 u.map('n', '<leader>gh', ':diffget //3<cr>')
 u.map('n', '<leader>gu', ':diffget //2<cr>')
 
@@ -42,25 +35,6 @@ u.map('n', '[c', function() u.diff_jump('[c') end)
 
 -- Lazy UI
 u.map('n', '<leader>L', '<cmd>Lazy<cr>')
-
---- Sessions
-if vim.g.sessions_enabled then
-    u.map('n', '<leader>qL', function()
-        require('config.sessions').load()
-    end, { desc = 'Load Session' })
-    u.map('n', '<leader>qS', function()
-        require('config.sessions').save()
-    end, { desc = 'Save Session' })
-    u.map('n', '<leader>qs', function()
-        require('config.sessions').select()
-    end, { desc = 'Select Session' })
-    u.map('n', '<leader>ql', function()
-        require('config.sessions').load({ last = true })
-    end, { desc = 'Restore Last Session' })
-    u.map('n', '<leader>qd', function()
-        require('config.sessions').stop()
-    end, { desc = "Don't Save Current Session" })
-end
 
 --- keep text selected after indentation
 u.map('v', '<', '<gv')
@@ -84,35 +58,35 @@ u.map({ 'n', 'v' }, 'p', 'p`[=`]', { desc = 'Paste and indent' })
 u.map({ 'n', 'v' }, 'P', 'P`[=`]', { desc = 'Paste before and indent' })
 
 -- always center search results
-vim.keymap.set('n', 'n', 'nzz', { silent = true })
-vim.keymap.set('n', 'N', 'Nzz', { silent = true })
-vim.keymap.set('n', '*', '*zz', { silent = true })
-vim.keymap.set('n', '#', '#zz', { silent = true })
-vim.keymap.set('n', 'g*', 'g*zz', { silent = true })
+u.map('n', 'n', 'nzz', { silent = true })
+u.map('n', 'N', 'Nzz', { silent = true })
+u.map('n', '*', '*zz', { silent = true })
+u.map('n', '#', '#zz', { silent = true })
+u.map('n', 'g*', 'g*zz', { silent = true })
 
 -- always center previous/next jumps
-vim.keymap.set('n', '<C-o>', '<C-o>zz', { desc = 'Jump back (centered)' })
-vim.keymap.set('n', '<C-i>', '<C-i>zz', { desc = 'Jump forward (centered)' })
+u.map('n', '<C-o>', '<C-o>zz', { desc = 'Jump back (centered)' })
+u.map('n', '<C-i>', '<C-i>zz', { desc = 'Jump forward (centered)' })
 
 -- always center Ctrl Up/Down
-vim.keymap.set('n', '<C-u>', u.center('<C-u>'), { desc = 'Scroll up (centered)' })
-vim.keymap.set('n', '<C-d>', u.center('<C-d>'), { desc = 'Scroll down (centered)' })
+u.map('n', '<C-u>', u.center('<C-u>'), { desc = 'Scroll up (centered)' })
+u.map('n', '<C-d>', u.center('<C-d>'), { desc = 'Scroll down (centered)' })
 
 -- always center Ctrl forward/backward
-vim.keymap.set('n', '<C-f>', u.center('<C-f>'), { desc = 'Page forward (centered)' })
-vim.keymap.set('n', '<C-b>', u.center('<C-b>'), { desc = 'Page backward (centered)' })
+u.map('n', '<C-f>', u.center('<C-f>'), { desc = 'Page forward (centered)' })
+u.map('n', '<C-b>', u.center('<C-b>'), { desc = 'Page backward (centered)' })
 
 -- always center quickfix navigation (overrides the default ]q/[q/]Q/[Q)
-vim.keymap.set('n', ']q', u.center(':cnext'), { desc = 'Next quickfix (centered)' })
-vim.keymap.set('n', '[q', u.center(':cprevious'), { desc = 'Prev quickfix (centered)' })
-vim.keymap.set('n', ']Q', u.center(':clast'), { desc = 'Last quickfix (centered)' })
-vim.keymap.set('n', '[Q', u.center(':cfirst'), { desc = 'First quickfix (centered)' })
+u.map('n', ']q', u.center(':cnext'), { desc = 'Next quickfix (centered)' })
+u.map('n', '[q', u.center(':cprevious'), { desc = 'Prev quickfix (centered)' })
+u.map('n', ']Q', u.center(':clast'), { desc = 'Last quickfix (centered)' })
+u.map('n', '[Q', u.center(':cfirst'), { desc = 'First quickfix (centered)' })
 
 --- Switch to previous buffer
 u.map('n', '<space><space>', '<cmd>e #<cr>', { desc = 'Switch to previous buffer' })
 
 -- search within visual selection
-vim.keymap.set('x', '/', '<Esc>/\\%V')
+u.map('x', '/', '<Esc>/\\%V')
 
 u.map('n', '<leader>B', function()
     u.yank_file_path()
@@ -145,10 +119,10 @@ end, {
 })
 
 -- autosave
-vim.keymap.set('n', '<leader>as', ':ToggleAutoWrite<CR>', { desc = 'ToggleAutowrite' })
+u.map('n', '<leader>as', ':ToggleAutoWrite<CR>', { desc = 'ToggleAutowrite' })
 
 -- Format on save
-vim.keymap.set('n', '<leader>aF', ':ToggleFormatOnSave<CR>', { desc = 'Toggle format on save' })
+u.map('n', '<leader>aF', ':ToggleFormatOnSave<CR>', { desc = 'Toggle format on save' })
 
 -- undotree
 u.map('n', '<leader>U', u.undotree)
