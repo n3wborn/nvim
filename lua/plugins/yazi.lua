@@ -9,12 +9,6 @@ return {
     },
     keys = {
         {
-            '<leader>-',
-            mode = { 'n' },
-            '<cmd>Yazi<cr>',
-            desc = 'Open yazi at the current file',
-        },
-        {
             '<leader>e',
             mode = { 'n', 'v' },
             '<cmd>Yazi<cr>',
