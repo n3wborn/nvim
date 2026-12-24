@@ -3,10 +3,15 @@ on:
     branches: ["dev"]
   push:
 
+permissions:
+  contents: read
+
 jobs:
   stylua:
     name: Format Lua
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v6

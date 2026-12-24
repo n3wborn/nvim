@@ -21,7 +21,17 @@ return {
         picker = {
             layout = { fullscreen = true },
             previewers = { diff = { builtin = false }, git = { builtin = false } },
-            sources = { files = { hidden = true }, grep = { hidden = true } },
+            sources = {
+                files = { hidden = true },
+                grep = { hidden = true },
+                git_status = {
+                    -- open the file on its first hunk
+                    confirm = function(picker)
+                        picker:action("jump")
+                        vim.schedule(require("utils").goto_first_hunk)
+                    end,
+                },
+            },
         },
     },
     keys = {
@@ -106,6 +116,18 @@ return {
                     .option('background', { off = 'light', on = 'dark', name = 'Dark Background' })
                     :map('<leader>ub')
                 Snacks.toggle.inlay_hints():map('<leader>P')
+                Snacks.toggle
+                    .new({
+                        name = 'Code Lens',
+                        get = function()
+                            return vim.lsp.codelens.is_enabled()
+                        end,
+                        set = function(state)
+                            vim.g.lsp_code_lens = state
+                            vim.lsp.codelens.enable(state)
+                        end,
+                    })
+                    :map('<leader>uc')
                 -- Indent guides are drawn by blink.indent, not Snacks
                 Snacks.toggle
                     .new({

@@ -1,9 +1,23 @@
 {
+    "Lazy Plugin Spec": {
+        "prefix": "lazy",
+        "body": [
+            "---@type LazyPluginSpec",
+            "return {",
+            "\t'${1:author/plugin.nvim}',",
+            "\tdependencies = {",
+            "\t\t'${2:author/dependency.nvim}',",
+            "\t},",
+            "\t---@type ${3:PluginConfig}",
+            "\topts = {},",
+            "}"
+        ],
+        "description": "Create a Lazy.nvim plugin specification"
+    },
     "table": {
         "prefix": "tbl",
         "body": ["{\n\t${1}\n},"],
         "description": "Add lua table brackets"
-
     },
     "require": {
         "prefix": "req",
@@ -32,12 +46,7 @@
     },
     "class": {
         "prefix": "cl",
-        "body": [
-            "${1:M} = {}\n",
-            "$1.${2:new} = function($3)",
-            "\t${6}",
-            "end"
-        ],
+        "body": ["${1:M} = {}\n", "$1.${2:new} = function($3)", "\t${6}", "end"],
         "description": "Create a class"
     },
     "if": {
