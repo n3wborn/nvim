@@ -9,34 +9,7 @@ return {
     ---@diagnostic disable-next-line: missing-fields
     opts = {
         git_cmd = 'git',
-        symbols = {
-            merge_commit = '',
-            commit = '',
-            merge_commit_end = '',
-            commit_end = '',
-
-            -- Advanced symbols
-            GVER = '',
-            GHOR = '',
-            GCLD = '',
-            GCRD = '╭',
-            GCLU = '',
-            GCRU = '',
-            GLRU = '',
-            GLRD = '',
-            GLUD = '',
-            GRUD = '',
-            GFORKU = '',
-            GFORKD = '',
-            GRUDCD = '',
-            GRUDCU = '',
-            GLUDCD = '',
-            GLUDCU = '',
-            GLRDCL = '',
-            GLRDCR = '',
-            GLRUCL = '',
-            GLRUCR = '',
-        },
+        symbols = require('config.icons').gitgraph,
         format = {
             timestamp = '%H:%M:%S %d-%m-%Y',
             fields = { 'hash', 'timestamp', 'author', 'branch_name', 'tag' },
